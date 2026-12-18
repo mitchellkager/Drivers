@@ -144,6 +144,16 @@ microcode limitation it covers was found by [maxjivi05](https://github.com/maxji
 [Mesa issue #17166](https://gitlab.freedesktop.org/mesa/mesa/-/work_items/17166)), carried here until Mesa merges it. VK_EXT_descriptor_heap is Connor Abbott's
 [Mesa MR 45146](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45146), rebased onto this patch set and carried here until Mesa merges it.
 
+## Adreno 7xx (gen1) devices
+
+The patch set is tuned for Adreno 8xx parts; `scripts/apply_a7xx_gen1_quirks.py` is a small quirk and does
+not bring gen-1 a7xx hardware to A8xx-level maturity. On the Retroid Pocket Duo (Adreno 722) the stack runs
+with generic properties that are known-wrong for the chip (a722 magic registers, LPAC, compute shared
+memory, bank bit) and has no IMapper5 gralloc or GPU frequency lock. Use
+[turnip-adreno722-duo](https://github.com/mitchellkager/turnip-adreno722-duo) instead: a hardware-verified
+Adrenotools bionic package built for the Duo's Adreno 722, which DroidDeck loads through its "Import an
+AdrenoTools zip" picker (build and install guide in that repository's `docs/droiddeck.md`).
+
 ## Nested Wayland acquire fence
 
 The Linux WSI can attach a real producer sync file to the current Wayland buffer when the session explicitly
